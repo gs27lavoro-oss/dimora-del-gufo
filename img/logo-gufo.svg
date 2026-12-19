@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150">
+  <!-- Logo Dimora del Gufo: il gufo di feltro sul ramo -->
+  <!-- ciuffi delle orecchie -->
+  <path d="M20 6 C26 14 34 22 46 28 L46 36 L30 40 C24 30 20 18 20 6Z" fill="#8B572C"/>
+  <path d="M20 7 C21 16 24 24 30 31 L27 31 L33 36 L30 37 L37 41 L46 33 C40 30 36 27 33 24 L36 23 C31 21 28 18 26 15 L29 15 C25 13 22 10 20 7Z" fill="#3B2A1F"/>
+  <path d="M100 6 C94 14 86 22 74 28 L74 36 L90 40 C96 30 100 18 100 6Z" fill="#8B572C"/>
+  <path d="M100 7 C99 16 96 24 90 31 L93 31 L87 36 L90 37 L83 41 L74 33 C80 30 84 27 87 24 L84 23 C89 21 92 18 94 15 L91 15 C95 13 98 10 100 7Z" fill="#3B2A1F"/>
+  <!-- corpo e testa -->
+  <path d="M26 30 C34 24 44 26 50 27 C56 23 64 23 70 27 C76 26 86 24 94 30 C104 38 104 58 98 70 C108 76 112 92 110 104 L114 112 L106 110 C104 118 98 124 92 126 L30 126 C22 124 16 118 14 110 L6 112 L10 104 C8 92 12 76 22 70 C16 58 16 38 26 30Z" fill="#8B572C"/>
+  <path d="M26 30 C34 24 44 26 50 27 C56 23 64 23 70 27 C76 26 86 24 94 30 C104 38 104 58 98 70 C108 76 112 92 110 104" fill="none" stroke="#D99A5B" stroke-width=".7" stroke-dasharray="2 1.6" transform="translate(0 2) scale(1 .98)"/>
+  <!-- penne bianche sulla fronte -->
+  <g fill="#F4EEE4">
+    <ellipse cx="50" cy="32" rx="1.4" ry="2.4"/><ellipse cx="60" cy="31" rx="1.4" ry="2.4"/><ellipse cx="70" cy="32" rx="1.4" ry="2.4"/>
+    <ellipse cx="54" cy="39" rx="1.4" ry="2.4"/><ellipse cx="66" cy="39" rx="1.4" ry="2.4"/><ellipse cx="44" cy="40" rx="1.2" ry="2"/>
+  </g>
+  <!-- maschera degli occhi -->
+  <path d="M60 52 C56 40 46 37 36 39 C26 41 22 50 25 58 C28 66 40 70 50 66 C56 64 59 59 60 56 C61 59 64 64 70 66 C80 70 92 66 95 58 C98 50 94 41 84 39 C74 37 64 40 60 52Z" fill="#C9A57E"/>
+  <path d="M60 51 C56 42 46 40 37 42 C29 44 26 51 28 57 C31 63 41 66 49 63 C55 61 58 58 60 55 C62 58 65 61 71 63 C79 66 89 63 92 57 C94 51 91 44 83 42 C74 40 64 42 60 51Z" fill="none" stroke="#6E4322" stroke-width=".9" stroke-dasharray="3 2" stroke-linecap="round"/>
+  <!-- occhi chiusi sorridenti -->
+  <path d="M35 53 C38 47 45 47 48 52" fill="none" stroke="#1E1612" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M72 52 C75 47 82 47 85 53" fill="none" stroke="#1E1612" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- becco -->
+  <path d="M60 45 C64 45 65 50 63.5 55 L60 63 L56.5 55 C55 50 56 45 60 45Z" fill="#F2922E"/>
+  <!-- pancia -->
+  <path d="M34 74 C46 70 74 70 86 74 C94 82 96 100 90 112 C84 122 74 124 60 124 C46 124 36 122 30 112 C24 100 26 82 34 74Z" fill="#C9A57E"/>
+  <path d="M35 77 C47 73 73 73 85 77 C92 84 93 100 88 110 C82 119 73 121 60 121 C47 121 38 119 32 110 C27 100 28 84 35 77Z" fill="none" stroke="#6E4322" stroke-width=".9" stroke-dasharray="3 2" stroke-linecap="round"/>
+  <!-- macchie della pancia -->
+  <g fill="#8B572C">
+    <ellipse cx="44" cy="84" rx="1.6" ry="3"/><ellipse cx="56" cy="82" rx="1.6" ry="3"/><ellipse cx="68" cy="81" rx="1.6" ry="3"/><ellipse cx="78" cy="84" rx="1.6" ry="3"/>
+    <ellipse cx="38" cy="94" rx="1.6" ry="3"/><ellipse cx="50" cy="91" rx="1.6" ry="3"/><ellipse cx="62" cy="91" rx="1.6" ry="3"/><ellipse cx="73" cy="93" rx="1.6" ry="3"/><ellipse cx="84" cy="94" rx="1.6" ry="3"/>
+    <ellipse cx="44" cy="103" rx="1.6" ry="3"/><ellipse cx="56" cy="101" rx="1.6" ry="3"/><ellipse cx="67" cy="102" rx="1.6" ry="3"/><ellipse cx="79" cy="103" rx="1.6" ry="3"/>
+    <ellipse cx="50" cy="112" rx="1.6" ry="3"/><ellipse cx="62" cy="111" rx="1.6" ry="3"/><ellipse cx="73" cy="112" rx="1.6" ry="3"/>
+  </g>
+  <!-- ramo -->
+  <path d="M24 122 L104 118 L114 117 L108 124 L116 131 L100 132 L26 134 Z" fill="#2E2019"/>
+  <!-- zampe -->
+  <g fill="#F2922E">
+    <path d="M40 122 c2-3 5-3 6 0 c2-3 5-3 6 0 c2 1 2 4 0 6 c1 3-1 5-4 5 c-2 2-5 2-7 0 c-3 0-4-3-3-5 c-1-2 0-4 2-6Z"/>
+    <path d="M72 122 c2-3 5-3 6 0 c2-3 5-3 6 0 c2 1 2 4 0 6 c1 3-1 5-4 5 c-2 2-5 2-7 0 c-3 0-4-3-3-5 c-1-2 0-4 2-6Z"/>
+  </g>
+  <!-- foglia d'acero -->
+  <path d="M26 106 L29 113 L35 110 L33 117 L39 118 L33 122 L36 128 L29 126 L27 133 L24 126 L17 128 L20 122 L13 119 L19 117 L16 111 L23 113 Z" fill="#F29A3A"/>
+  <path d="M26 112 L26 132 M21 119 L26 125 M31 119 L26 125" fill="none" stroke="#C96F1E" stroke-width=".8"/>
+  <!-- mensola -->
+  <rect x="12" y="134" width="96" height="8" rx="1" fill="#8A6448"/>
+</svg>
