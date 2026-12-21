@@ -89,16 +89,16 @@
     size(); window.addEventListener('resize', size); requestAnimationFrame(draw);
   }
 
-  // Musica: è l'audio del video d'apertura. Parte appena si apre il sito; se il browser blocca l'audio
+  // Musica: la canzone sta in un file audio a parte, il video d'apertura è sempre muto. Parte appena si apre il sito; se il browser blocca l'audio
   // automatico (succede su molti telefoni e browser), parte al primo tocco, clic o tasto sulla pagina
+  const canzone = document.getElementById('canzone');
   let musica = false, spentaDaUtente = false;
   const btnM = document.getElementById('soundBtn');
   const setMusica = on => {
     musica = on;
-    if (!heroV) return;
-    heroV.muted = !on;
-    if (on) heroV.play().catch(() => { musica = false; heroV.muted = true; heroV.play().catch(() => {}); aggiornaBtn(); });
-    else if (heroV.getBoundingClientRect().bottom < 0) heroV.pause(); // spenta e fuori vista: il video si ferma
+    if (!canzone) return;
+    if (on) canzone.play().catch(() => { if (canzone.paused) { musica = false; aggiornaBtn(); } });
+    else canzone.pause();
     aggiornaBtn();
   };
   const aggiornaBtn = () => { if (btnM) { btnM.classList.toggle('on', musica); btnM.setAttribute('aria-pressed', musica); btnM.setAttribute('aria-label', musica ? 'Spegni la musica' : 'Accendi la musica'); } };
@@ -111,12 +111,12 @@
   const GESTI = ['pointerdown', 'pointerup', 'click', 'keydown', 'touchend'];
   GESTI.forEach(t => document.addEventListener(t, primoGesto, true));
   // tentativo all'apertura: se il browser lo permette la musica parte subito
-  if (heroV) {
+  if (canzone) {
     setMusica(true);
-    setTimeout(() => { if (musica && heroV.paused) { musica = false; heroV.muted = true; heroV.play().catch(() => {}); aggiornaBtn(); } }, 600);
+    setTimeout(() => { if (musica && canzone.paused) { musica = false; aggiornaBtn(); } }, 600);
   }
   // se si cambia scheda o app la musica si ferma, e riprende al ritorno
-  document.addEventListener('visibilitychange', () => { if (heroV && musica) { if (document.hidden) heroV.pause(); else heroV.play().catch(() => {}); } });
+  document.addEventListener('visibilitychange', () => { if (canzone && musica) { if (document.hidden) canzone.pause(); else canzone.play().catch(() => {}); } });
 
   // Gallerie delle stanze: video a 360° e foto si scambiano dalle miniature, dalle frecce o scorrendo col dito
   document.querySelectorAll('.gal').forEach(g => {
@@ -160,7 +160,7 @@
     const vo = new IntersectionObserver(entries => {
       entries.forEach(e => {
         if (e.isIntersecting) { if (!e.target.classList.contains('gal-item') || e.target.classList.contains('is-on')) e.target.play().catch(() => {}); }
-        else if (!(e.target === heroV && musica)) { e.target.pause(); } // con la musica accesa il video d'apertura continua a suonare
+        else e.target.pause();
       });
     }, { threshold: 0.35 });
     vids.forEach(v => vo.observe(v));

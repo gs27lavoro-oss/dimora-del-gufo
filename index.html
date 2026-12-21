@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#FAF9F6">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -35,7 +35,8 @@
   <section class="hero" id="top">
     <div class="hero-media">
       <canvas class="hero-blur" aria-hidden="true"></canvas>
-      <video src="video/video-1.mp4" autoplay muted loop playsinline preload="auto" aria-label="Un tuffo nella piscina privata tra gli ulivi"></video>
+      <video src="video/hero-piscina.mp4" autoplay muted loop playsinline preload="auto" aria-label="La piscina privata al tramonto, con la villa illuminata"></video>
+      <audio id="canzone" src="video/canzone.m4a" loop preload="auto"></audio>
     </div>
     <div class="hero-veil"></div>
     <div class="hero-content">
@@ -301,15 +302,15 @@
         </li>
         <li class="reveal">
           <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="3"/><path d="M19 34V15h7a5.5 5.5 0 0 1 0 11h-7"/></svg>
-          <h3>Parcheggio privato</h3><p>Piazzale interno recintato e videosorvegliato, cancello automatico.</p>
+          <h3>Parcheggio privato</h3><p>Piazzale interno recintato e videosorvegliato, parcheggio privato per auto, pulmini e furgoni, cancello automatico.</p>
         </li>
         <li class="reveal d1">
           <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 20h28a14 14 0 0 1-28 0zM24 34v6M16 42h16M18 14c0-3 2-3 2-6M24 14c0-3 2-3 2-6M30 14c0-3 2-3 2-6"/></svg>
-          <h3>Barbecue e doccia esterna</h3><p>Tavoli all'aperto, barbecue e doccia per rinfrescarsi dopo il mare.</p>
+          <h3>Barbecue e doccia esterna</h3><p>Tavoli all'aperto, barbecue e doccia per rinfrescarsi dopo il mare e dopo la piscina.</p>
         </li>
         <li class="reveal d2">
           <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 18h24v12a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10zM34 21h3a4 4 0 0 1 0 8h-3M17 12c0-2 2-2 2-4M24 12c0-2 2-2 2-4"/></svg>
-          <h3>Kit di benvenuto</h3><p>Caffè in capsule, latte, marmellata, biscotti e fette biscottate per la prima colazione.</p>
+          <h3>Kit di benvenuto</h3><p>Acqua e vino, caffè in capsule, latte, marmellata, biscotti e fette biscottate per la prima colazione.</p>
         </li>
         <li class="reveal">
           <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="6" width="28" height="36" rx="3"/><circle cx="24" cy="26" r="9"/><path d="M10 13h28M15 9.5h2"/></svg>
@@ -611,7 +612,7 @@
 
       <dl class="contact-info">
         <div class="reveal"><dt>Indirizzo</dt><dd>Contrada Donnagnora<br>72017 Ostuni (BR)</dd></div>
-        <div class="reveal d1"><dt>Telefono e WhatsApp</dt><dd>+39 366 157 0096</dd></div>
+        <div class="reveal d1"><dt>Telefono e WhatsApp</dt><dd><span class="tel">Rocco +39 366 157 0096</span></dd></div>
         <div class="reveal d2"><dt>Arrivo e partenza</dt><dd>Arrivo 15:30 – 21:00<br>Partenza 9:30 – 10:00</dd></div>
       </dl>
 
@@ -629,8 +630,8 @@
         <img class="brand-owl" src="img/logo-gufo.svg" alt="" aria-hidden="true">
         <span class="brand-name">Dimora del Gufo</span>
       </div>
-      <p>Contrada Donnagnora · 72017 Ostuni (BR) · +39 366 157 0096</p>
-      <p class="footer-small">CIN IT074012C200074169 · © 2026 Dimora del Gufo</p>
+      <p>Contrada Donnagnora · 72017 Ostuni (BR) · <span class="tel">Rocco +39 366 157 0096</span></p>
+      <p class="footer-small">CIN IT074012C200074169 · <span class="tel">CIS BR07401291000033212</span> · © 2026 Dimora del Gufo</p>
     </div>
   </footer>
 

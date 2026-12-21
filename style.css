@@ -157,15 +157,15 @@ h2 em{color:var(--ottanio)}
 .gal-play{position:absolute;inset:0;display:grid;place-items:center}
 .gal-play::before{content:"";width:0;height:0;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
 .room-num{font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--ottanio);margin:0 0 .2rem}
-.room h3{font-size:clamp(1.6rem, 2.3vw, 2rem)}
-.room-meta{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--testo-2);margin-top:.6rem}
+.room h3{font-weight:600;font-size:clamp(1.85rem, 2.6vw, 2.3rem)}
+.room-meta{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:var(--testo);margin-top:.6rem}
 .living{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(2.4rem, 4vw, 3.4rem) clamp(1.2rem, 2.4vw, 2rem);margin-top:clamp(4rem, 8vw, 6.5rem);padding-top:clamp(3rem, 6vw, 4.5rem);border-top:1px solid var(--sabbia)}
 .living-item .ph{aspect-ratio:1/1}
 .living-item{grid-column:span 2}
 .living-item:nth-child(4){grid-column:2 / 4}
 .living-item:nth-child(5){grid-column:4 / 6}
-.living-item h3{font-size:1.45rem;margin:0 0 .4rem}
-.living-item p{font-size:.92rem;line-height:1.7;color:var(--testo-2)}
+.living-item h3{font-weight:600;font-size:clamp(1.85rem, 2.6vw, 2.3rem);margin:0 0 .4rem}
+.living-item p{font-size:1rem;font-weight:400;line-height:1.7;color:var(--testo)}
 
 /* ---------- Fascia piscina ---------- */
 .band{position:relative;min-height:78vh;display:flex;align-items:center;color:#fff;overflow:hidden}
@@ -248,8 +248,8 @@ h2 em{color:var(--ottanio)}
 .rv-track::-webkit-scrollbar{display:none}
 .rv-track.dragging{scroll-snap-type:none;scroll-behavior:auto;cursor:grabbing;user-select:none}
 .rv{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;padding:0 1rem 0 3px}
-.rv-text{font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(1.25rem, 2vw, 1.6rem);line-height:1.4;color:var(--testo)}
-.rv-text.short{font-size:clamp(1.6rem, 2.8vw, 2.35rem);line-height:1.3}
+.rv-text{font-family:var(--sans);font-weight:400;font-style:normal;font-size:clamp(1.05rem, 1.4vw, 1.18rem);line-height:1.7;color:var(--testo)}
+.rv-text.short{font-size:clamp(1.25rem, 2vw, 1.6rem);line-height:1.5}
 .rv-meta{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;margin-top:1.6rem;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ottanio)}
 .rv-src{color:var(--testo-2);letter-spacing:.14em;border:1px solid var(--tortora);padding:.25rem .6rem;font-size:.62rem}
 .rv-ctrl{display:flex;align-items:center;gap:1.2rem;margin-top:2.4rem}
@@ -275,6 +275,7 @@ h2 em{color:var(--ottanio)}
 .footer{background:var(--testo);color:rgba(250,249,246,.75);padding:3.5rem 0;text-align:center;font-size:.85rem}
 .footer-inner{display:flex;flex-direction:column;align-items:center;gap:.8rem}
 .footer-brand{margin:0 0 .4rem;color:var(--calce)}
+.tel{white-space:nowrap}
 .footer-small{font-size:.72rem;letter-spacing:.08em;opacity:.7}
 
 @media (max-width:900px){
