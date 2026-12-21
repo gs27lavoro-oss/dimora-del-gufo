@@ -101,7 +101,8 @@
     else canzone.pause();
     aggiornaBtn();
   };
-  const aggiornaBtn = () => { if (btnM) { btnM.classList.toggle('on', musica); btnM.setAttribute('aria-pressed', musica); btnM.setAttribute('aria-label', musica ? 'Spegni la musica' : 'Accendi la musica'); } };
+  const aggiornaBtn = () => { if (btnM) { btnM.classList.toggle('on', musica); btnM.setAttribute('aria-pressed', musica); btnM.setAttribute('aria-label', (window.T || String)(musica ? 'Spegni la musica' : 'Accendi la musica')); } };
+  document.addEventListener('lingua', () => aggiornaBtn());
   if (btnM) btnM.addEventListener('click', e => { e.stopPropagation(); spentaDaUtente = musica; setMusica(!musica); });
   const primoGesto = e => {
     if (btnM && btnM.contains(e.target)) return;
@@ -144,14 +145,6 @@
       const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
       if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
     }, { passive: true });
-    // miniature dei video: un fotogramma disegnato da ciascun video (ogni video ha la sua miniatura, nello stesso ordine)
-    const vids = items.filter(i => i.tagName === 'VIDEO');
-    const cvs = [...g.querySelectorAll('.gal-th canvas')];
-    vids.forEach((v, k) => {
-      const cv = cvs[k]; if (!cv) return;
-      const disegna = () => { try { const s = Math.min(v.videoWidth, v.videoHeight); cv.getContext('2d').drawImage(v, (v.videoWidth - s) / 2, (v.videoHeight - s) / 2, s, s, 0, 0, cv.width, cv.height); } catch (e) {} };
-      if (v.readyState >= 2) disegna(); else v.addEventListener('loadeddata', disegna, { once: true });
-    });
   });
 
   // Video: partono solo quando sono visibili
@@ -164,6 +157,25 @@
       });
     }, { threshold: 0.35 });
     vids.forEach(v => vo.observe(v));
+  }
+
+  // Mappa di Google: si carica solo quando il visitatore la chiede (privacy)
+  const mapBtn = document.getElementById('mapBtn');
+  if (mapBtn) mapBtn.addEventListener('click', () => {
+    const box = document.getElementById('mappa');
+    const f = document.createElement('iframe');
+    f.src = box.dataset.src; f.title = (window.T || String)('Mappa: Dimora del Gufo, Contrada Donnagnora, Ostuni');
+    f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade'; f.allowFullscreen = true;
+    box.innerHTML = ''; box.appendChild(f);
+  });
+
+  // Informativa privacy in una finestra sopra la pagina
+  const priv = document.getElementById('privacy');
+  const privBtn = document.getElementById('privacyBtn');
+  if (priv && privBtn) {
+    privBtn.addEventListener('click', () => { if (priv.showModal) priv.showModal(); else priv.setAttribute('open', ''); });
+    document.getElementById('privacyClose').addEventListener('click', () => { if (priv.close) priv.close(); else priv.removeAttribute('open'); });
+    priv.addEventListener('click', e => { if (e.target === priv && priv.close) priv.close(); });
   }
 
   // Comparsa morbida allo scorrimento

@@ -6,9 +6,31 @@
   <title>Dimora del Gufo · Villa con piscina privata a Ostuni</title>
   <meta name="description" content="Dimora del Gufo: villa di 120 m² con piscina privata nella campagna di Ostuni, Contrada Donnagnora. Tre camere, fino a 6 ospiti, una sola famiglia alla volta.">
   <meta name="theme-color" content="#FAF9F6">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- Icona del gufo (scheda del browser e schermata Home) -->
+  <link rel="icon" href="img/logo-gufo.svg" type="image/svg+xml">
+  <link rel="icon" href="img/icone/icona-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="img/icone/apple-touch-icon.png">
+  <!-- Anteprima quando si condivide il link (WhatsApp, Facebook, Telegram...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dimora del Gufo">
+  <meta property="og:title" content="Dimora del Gufo · Villa con piscina privata a Ostuni">
+  <meta property="og:description" content="Villa di 120 m² con piscina privata nella campagna di Ostuni. Tre camere, fino a 6 ospiti, una sola famiglia alla volta.">
+  <meta property="og:url" content="https://gs27lavoro-oss.github.io/dimora-del-gufo/">
+  <meta property="og:image" content="https://gs27lavoro-oss.github.io/dimora-del-gufo/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="La piscina privata e la villa Dimora del Gufo">
+  <meta property="og:locale" content="it_IT">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Lingue del sito -->
+  <link rel="alternate" hreflang="it" href="https://gs27lavoro-oss.github.io/dimora-del-gufo/?lang=it">
+  <link rel="alternate" hreflang="en" href="https://gs27lavoro-oss.github.io/dimora-del-gufo/?lang=en">
+  <link rel="alternate" hreflang="fr" href="https://gs27lavoro-oss.github.io/dimora-del-gufo/?lang=fr">
+  <link rel="alternate" hreflang="es" href="https://gs27lavoro-oss.github.io/dimora-del-gufo/?lang=es">
+  <link rel="alternate" hreflang="de" href="https://gs27lavoro-oss.github.io/dimora-del-gufo/?lang=de">
+  <link rel="alternate" hreflang="x-default" href="https://gs27lavoro-oss.github.io/dimora-del-gufo/">
+  <link rel="preload" href="fonts/cormorantgaramond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -26,8 +48,18 @@
       <a href="#servizi">Servizi</a>
       <a href="#ostuni">Ostuni</a>
       <a href="#recensioni">Recensioni</a>
+      <a href="#info">Info utili</a>
       <a href="#contatti">Contatti</a>
     </nav>
+    <label class="lang"><span class="sr">Lingua</span>
+      <select id="langSel" aria-label="Lingua">
+        <option value="it">IT</option>
+        <option value="en">EN</option>
+        <option value="fr">FR</option>
+        <option value="es">ES</option>
+        <option value="de">DE</option>
+      </select>
+    </label>
     <button class="nav-toggle" id="navToggle" aria-label="Apri menu" aria-expanded="false"><span></span><span></span></button>
   </header>
 
@@ -35,7 +67,7 @@
   <section class="hero" id="top">
     <div class="hero-media">
       <canvas class="hero-blur" aria-hidden="true"></canvas>
-      <video src="video/hero-piscina.mp4" autoplay muted loop playsinline preload="auto" aria-label="La piscina privata al tramonto, con la villa illuminata"></video>
+      <video src="video/hero-piscina.mp4" poster="img/poster/hero-piscina.jpg" autoplay muted loop playsinline preload="auto" aria-label="La piscina privata al tramonto, con la villa illuminata"></video>
       <audio id="canzone" src="video/canzone.m4a" loop preload="auto"></audio>
     </div>
     <div class="hero-veil"></div>
@@ -101,13 +133,13 @@
           </div>
           <div class="gal">
             <div class="gal-stage">
-              <video class="gal-item is-on" src="video/camera-pietra.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Video a 360° della camera matrimoniale in pietra"></video>
+              <video class="gal-item is-on" src="video/camera-pietra.mp4" poster="img/poster/camera-pietra.jpg" muted loop playsinline preload="none" aria-label="Video a 360° della camera matrimoniale in pietra"></video>
               <img class="gal-item" src="img/casa/pietra-1.jpg" alt="Camera matrimoniale con volta in pietra" loading="lazy">
               <img class="gal-item" src="img/casa/pietra-2.jpg" alt="Camera in pietra con scrittoio" loading="lazy">
               <button type="button" class="gal-nav gal-prev" aria-label="Precedente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
               <button type="button" class="gal-nav gal-next" aria-label="Successiva"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
             </div>
-            <div class="gal-thumbs"><button type="button" class="gal-th is-on" aria-label="Video a 360° della camera matrimoniale in pietra"><canvas width="96" height="96"></canvas><span class="gal-play" aria-hidden="true"></span></button><button type="button" class="gal-th" aria-label="Foto 1"><img src="img/casa/mini/pietra-1.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 2"><img src="img/casa/mini/pietra-2.jpg" alt="" loading="lazy"></button></div>
+            <div class="gal-thumbs"><button type="button" class="gal-th is-on" aria-label="Video a 360° della camera matrimoniale in pietra"><img src="img/poster/camera-pietra.jpg" alt="" loading="lazy"><span class="gal-play" aria-hidden="true"></span></button><button type="button" class="gal-th" aria-label="Foto 1"><img src="img/casa/mini/pietra-1.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 2"><img src="img/casa/mini/pietra-2.jpg" alt="" loading="lazy"></button></div>
           </div>
         </article>
         <article class="room reveal d1">
@@ -118,14 +150,14 @@
           </div>
           <div class="gal">
             <div class="gal-stage">
-              <video class="gal-item is-on" src="video/camera-matrimoniale.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Video a 360° della seconda camera matrimoniale"></video>
+              <video class="gal-item is-on" src="video/camera-matrimoniale.mp4" poster="img/poster/camera-matrimoniale.jpg" muted loop playsinline preload="none" aria-label="Video a 360° della seconda camera matrimoniale"></video>
               <img class="gal-item" src="img/casa/matrimoniale-1.jpg" alt="Seconda camera matrimoniale" loading="lazy">
               <img class="gal-item" src="img/casa/matrimoniale-2.jpg" alt="Seconda camera matrimoniale con finestra" loading="lazy">
               <img class="gal-item" src="img/casa/matrimoniale-3.jpg" alt="Seconda camera matrimoniale con TV" loading="lazy">
               <button type="button" class="gal-nav gal-prev" aria-label="Precedente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
               <button type="button" class="gal-nav gal-next" aria-label="Successiva"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
             </div>
-            <div class="gal-thumbs"><button type="button" class="gal-th is-on" aria-label="Video a 360° della seconda camera matrimoniale"><canvas width="96" height="96"></canvas><span class="gal-play" aria-hidden="true"></span></button><button type="button" class="gal-th" aria-label="Foto 1"><img src="img/casa/mini/matrimoniale-1.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 2"><img src="img/casa/mini/matrimoniale-2.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 3"><img src="img/casa/mini/matrimoniale-3.jpg" alt="" loading="lazy"></button></div>
+            <div class="gal-thumbs"><button type="button" class="gal-th is-on" aria-label="Video a 360° della seconda camera matrimoniale"><img src="img/poster/camera-matrimoniale.jpg" alt="" loading="lazy"><span class="gal-play" aria-hidden="true"></span></button><button type="button" class="gal-th" aria-label="Foto 1"><img src="img/casa/mini/matrimoniale-1.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 2"><img src="img/casa/mini/matrimoniale-2.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 3"><img src="img/casa/mini/matrimoniale-3.jpg" alt="" loading="lazy"></button></div>
           </div>
         </article>
         <article class="room reveal d2">
@@ -136,14 +168,14 @@
           </div>
           <div class="gal">
             <div class="gal-stage">
-              <video class="gal-item is-on" src="video/camera-doppia.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Video a 360° della camera con due letti singoli"></video>
+              <video class="gal-item is-on" src="video/camera-doppia.mp4" poster="img/poster/camera-doppia.jpg" muted loop playsinline preload="none" aria-label="Video a 360° della camera con due letti singoli"></video>
               <img class="gal-item" src="img/casa/doppia-1.jpg" alt="Camera con due letti singoli" loading="lazy">
               <img class="gal-item" src="img/casa/doppia-2.jpg" alt="Camera doppia con finestra" loading="lazy">
               <img class="gal-item" src="img/casa/doppia-3.jpg" alt="Camera doppia con TV" loading="lazy">
               <button type="button" class="gal-nav gal-prev" aria-label="Precedente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
               <button type="button" class="gal-nav gal-next" aria-label="Successiva"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
             </div>
-            <div class="gal-thumbs"><button type="button" class="gal-th is-on" aria-label="Video a 360° della camera con due letti singoli"><canvas width="96" height="96"></canvas><span class="gal-play" aria-hidden="true"></span></button><button type="button" class="gal-th" aria-label="Foto 1"><img src="img/casa/mini/doppia-1.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 2"><img src="img/casa/mini/doppia-2.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 3"><img src="img/casa/mini/doppia-3.jpg" alt="" loading="lazy"></button></div>
+            <div class="gal-thumbs"><button type="button" class="gal-th is-on" aria-label="Video a 360° della camera con due letti singoli"><img src="img/poster/camera-doppia.jpg" alt="" loading="lazy"><span class="gal-play" aria-hidden="true"></span></button><button type="button" class="gal-th" aria-label="Foto 1"><img src="img/casa/mini/doppia-1.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 2"><img src="img/casa/mini/doppia-2.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 3"><img src="img/casa/mini/doppia-3.jpg" alt="" loading="lazy"></button></div>
           </div>
         </article>
       </div>
@@ -153,7 +185,7 @@
           <div class="living-txt"><h3>Soggiorno e cucina</h3><p>Open space luminoso con salotto, divano e TV da 40 pollici. Cucina con piano cottura, forno, microonde con grill, frigorifero con freezer, macchina del caffè, estrattore e tutto il necessario.</p></div>
           <div class="gal">
             <div class="gal-stage">
-              <video class="gal-item is-on" src="video/soggiorno-cucina.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Video a 360° del soggiorno con cucina"></video>
+              <video class="gal-item is-on" src="video/soggiorno-cucina.mp4" poster="img/poster/soggiorno-cucina.jpg" muted loop playsinline preload="none" aria-label="Video a 360° del soggiorno con cucina"></video>
               <img class="gal-item" src="img/casa/soggiorno-1.jpg" alt="Soggiorno con divano" loading="lazy">
               <img class="gal-item" src="img/casa/soggiorno-2.jpg" alt="Soggiorno con TV" loading="lazy">
               <img class="gal-item" src="img/casa/cucina-1.jpg" alt="Cucina attrezzata" loading="lazy">
@@ -163,21 +195,21 @@
               <button type="button" class="gal-nav gal-prev" aria-label="Precedente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
               <button type="button" class="gal-nav gal-next" aria-label="Successiva"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
             </div>
-            <div class="gal-thumbs"><button type="button" class="gal-th is-on" aria-label="Video a 360° del soggiorno con cucina"><canvas width="96" height="96"></canvas><span class="gal-play" aria-hidden="true"></span></button><button type="button" class="gal-th" aria-label="Foto 1"><img src="img/casa/mini/soggiorno-1.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 2"><img src="img/casa/mini/soggiorno-2.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 3"><img src="img/casa/mini/cucina-1.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 4"><img src="img/casa/mini/cucina-2.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 5"><img src="img/casa/mini/cucina-3.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 6"><img src="img/casa/mini/cucina-4.jpg" alt="" loading="lazy"></button></div>
+            <div class="gal-thumbs"><button type="button" class="gal-th is-on" aria-label="Video a 360° del soggiorno con cucina"><img src="img/poster/soggiorno-cucina.jpg" alt="" loading="lazy"><span class="gal-play" aria-hidden="true"></span></button><button type="button" class="gal-th" aria-label="Foto 1"><img src="img/casa/mini/soggiorno-1.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 2"><img src="img/casa/mini/soggiorno-2.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 3"><img src="img/casa/mini/cucina-1.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 4"><img src="img/casa/mini/cucina-2.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 5"><img src="img/casa/mini/cucina-3.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 6"><img src="img/casa/mini/cucina-4.jpg" alt="" loading="lazy"></button></div>
           </div>
         </article>
         <article class="living-item reveal d1">
           <div class="living-txt"><h3>Bagno</h3><p>Bagno con vasca e asciugacapelli; asciugamani per ogni ospite.</p></div>
           <div class="gal">
             <div class="gal-stage">
-              <video class="gal-item is-on" src="video/bagno.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Video a 360° del bagno"></video>
-              <video class="gal-item" src="video/disimpegno-bagno.mp4" muted loop playsinline preload="auto" aria-label="Video a 360° del corridoio verso il bagno e le camere"></video>
+              <video class="gal-item is-on" src="video/bagno.mp4" poster="img/poster/bagno.jpg" muted loop playsinline preload="none" aria-label="Video a 360° del bagno"></video>
+              <video class="gal-item" src="video/disimpegno-bagno.mp4" poster="img/poster/disimpegno-bagno.jpg" muted loop playsinline preload="none" aria-label="Video a 360° del corridoio verso il bagno e le camere"></video>
               <img class="gal-item" src="img/casa/bagno-1.jpg" alt="Bagno con lavabo e asciugacapelli" loading="lazy">
               <img class="gal-item" src="img/casa/bagno-2.jpg" alt="Bagno" loading="lazy">
               <button type="button" class="gal-nav gal-prev" aria-label="Precedente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
               <button type="button" class="gal-nav gal-next" aria-label="Successiva"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
             </div>
-            <div class="gal-thumbs"><button type="button" class="gal-th is-on" aria-label="Video a 360° del bagno"><canvas width="96" height="96"></canvas><span class="gal-play" aria-hidden="true"></span></button><button type="button" class="gal-th" aria-label="Video a 360° del corridoio verso il bagno e le camere"><canvas width="96" height="96"></canvas><span class="gal-play" aria-hidden="true"></span></button><button type="button" class="gal-th" aria-label="Foto 1"><img src="img/casa/mini/bagno-1.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 2"><img src="img/casa/mini/bagno-2.jpg" alt="" loading="lazy"></button></div>
+            <div class="gal-thumbs"><button type="button" class="gal-th is-on" aria-label="Video a 360° del bagno"><img src="img/poster/bagno.jpg" alt="" loading="lazy"><span class="gal-play" aria-hidden="true"></span></button><button type="button" class="gal-th" aria-label="Video a 360° del corridoio verso il bagno e le camere"><img src="img/poster/disimpegno-bagno.jpg" alt="" loading="lazy"><span class="gal-play" aria-hidden="true"></span></button><button type="button" class="gal-th" aria-label="Foto 1"><img src="img/casa/mini/bagno-1.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 2"><img src="img/casa/mini/bagno-2.jpg" alt="" loading="lazy"></button></div>
           </div>
         </article>
         <article class="living-item reveal d2">
@@ -198,9 +230,9 @@
           <div class="living-txt"><h3>Piscina</h3><p>Piscina privata con spiaggetta, lettini e doccia esterna: di giorno, al tramonto e illuminata la sera.</p></div>
           <div class="gal">
             <div class="gal-stage">
-              <video class="gal-item is-on" src="video/video-3.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Video della piscina al tramonto"></video>
-              <video class="gal-item" src="video/video-1.mp4" muted loop playsinline preload="auto" aria-label="Video del tuffo in piscina"></video>
-              <video class="gal-item" src="video/piscina-acqua.mp4" muted loop playsinline preload="auto" aria-label="Video dell’acqua della piscina"></video>
+              <video class="gal-item is-on" src="video/video-3.mp4" poster="img/poster/video-3.jpg" muted loop playsinline preload="none" aria-label="Video della piscina al tramonto"></video>
+              <video class="gal-item" src="video/video-1.mp4" poster="img/poster/video-1.jpg" muted loop playsinline preload="none" aria-label="Video del tuffo in piscina"></video>
+              <video class="gal-item" src="video/piscina-acqua.mp4" poster="img/poster/piscina-acqua.jpg" muted loop playsinline preload="none" aria-label="Video dell’acqua della piscina"></video>
               <img class="gal-item" src="img/casa/esterni-1.jpg" alt="La piscina e la villa" loading="lazy">
               <img class="gal-item" src="img/casa/esterni-2.jpg" alt="La piscina vista dall’alto" loading="lazy">
               <img class="gal-item" src="img/casa/dimora-villa.jpg" alt="La villa affacciata sulla piscina" loading="lazy">
@@ -219,7 +251,7 @@
               <button type="button" class="gal-nav gal-prev" aria-label="Precedente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
               <button type="button" class="gal-nav gal-next" aria-label="Successiva"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
             </div>
-            <div class="gal-thumbs"><button type="button" class="gal-th is-on" aria-label="Video della piscina al tramonto"><canvas width="96" height="96"></canvas><span class="gal-play" aria-hidden="true"></span></button><button type="button" class="gal-th" aria-label="Video del tuffo in piscina"><canvas width="96" height="96"></canvas><span class="gal-play" aria-hidden="true"></span></button><button type="button" class="gal-th" aria-label="Video dell’acqua della piscina"><canvas width="96" height="96"></canvas><span class="gal-play" aria-hidden="true"></span></button><button type="button" class="gal-th" aria-label="Foto 1"><img src="img/casa/mini/esterni-1.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 2"><img src="img/casa/mini/esterni-2.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 3"><img src="img/casa/mini/dimora-villa.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 4"><img src="img/casa/mini/piscina-tramonto-1.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 5"><img src="img/casa/mini/esterni-12.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 6"><img src="img/casa/mini/piscina-tramonto-2.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 7"><img src="img/casa/mini/piscina-crepuscolo.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 8"><img src="img/casa/mini/esterni-10.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 9"><img src="img/casa/mini/esterni-11.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 10"><img src="img/casa/mini/esterni-4.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 11"><img src="img/casa/mini/esterni-3.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 12"><img src="img/casa/mini/piscina-giorno-1.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 13"><img src="img/casa/mini/piscina-giorno-2.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 14"><img src="img/casa/mini/esterni-5.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 15"><img src="img/casa/mini/piscina-cuscini.jpg" alt="" loading="lazy"></button></div>
+            <div class="gal-thumbs"><button type="button" class="gal-th is-on" aria-label="Video della piscina al tramonto"><img src="img/poster/video-3.jpg" alt="" loading="lazy"><span class="gal-play" aria-hidden="true"></span></button><button type="button" class="gal-th" aria-label="Video del tuffo in piscina"><img src="img/poster/video-1.jpg" alt="" loading="lazy"><span class="gal-play" aria-hidden="true"></span></button><button type="button" class="gal-th" aria-label="Video dell’acqua della piscina"><img src="img/poster/piscina-acqua.jpg" alt="" loading="lazy"><span class="gal-play" aria-hidden="true"></span></button><button type="button" class="gal-th" aria-label="Foto 1"><img src="img/casa/mini/esterni-1.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 2"><img src="img/casa/mini/esterni-2.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 3"><img src="img/casa/mini/dimora-villa.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 4"><img src="img/casa/mini/piscina-tramonto-1.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 5"><img src="img/casa/mini/esterni-12.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 6"><img src="img/casa/mini/piscina-tramonto-2.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 7"><img src="img/casa/mini/piscina-crepuscolo.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 8"><img src="img/casa/mini/esterni-10.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 9"><img src="img/casa/mini/esterni-11.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 10"><img src="img/casa/mini/esterni-4.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 11"><img src="img/casa/mini/esterni-3.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 12"><img src="img/casa/mini/piscina-giorno-1.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 13"><img src="img/casa/mini/piscina-giorno-2.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 14"><img src="img/casa/mini/esterni-5.jpg" alt="" loading="lazy"></button><button type="button" class="gal-th" aria-label="Foto 15"><img src="img/casa/mini/piscina-cuscini.jpg" alt="" loading="lazy"></button></div>
           </div>
         </article>
         <article class="living-item reveal d1">
@@ -264,7 +296,7 @@
       </header>
       <div class="reels">
         <figure class="reel reveal">
-          <video src="video/video-3.mp4" autoplay muted loop playsinline preload="metadata" aria-label="La piscina al tramonto"></video>
+          <video src="video/video-3.mp4" poster="img/poster/video-3.jpg" muted loop playsinline preload="none" aria-label="La piscina al tramonto"></video>
           <figcaption>Il tramonto in piscina</figcaption>
         </figure>
         <figure class="reel reveal d1">
@@ -272,7 +304,7 @@
           <figcaption>Le sere d'estate</figcaption>
         </figure>
         <figure class="reel reveal d2">
-          <video src="video/piscina-acqua.mp4" autoplay muted loop playsinline preload="metadata" aria-label="L’acqua turchese della piscina"></video>
+          <video src="video/piscina-acqua.mp4" poster="img/poster/piscina-acqua.jpg" muted loop playsinline preload="none" aria-label="L’acqua turchese della piscina"></video>
           <figcaption>L’acqua della piscina</figcaption>
         </figure>
       </div>
@@ -352,8 +384,40 @@
           <li class="reveal d2"><span>Litorale adriatico</span><b>9 km</b></li>
           <li class="reveal d2"><span>Costa Merlata</span><b>14 km</b></li>
           <li class="reveal d3"><span>Aeroporto di Brindisi</span><b>36 km</b></li>
+          <li class="reveal d3"><span>Alberobello</span><b>40 km</b></li>
+          <li class="reveal d3"><span>Polignano a Mare</span><b>57 km</b></li>
+          <li class="reveal d3"><span>Lecce</span><b>75 km</b></li>
+          <li class="reveal d3"><span>Bari</span><b>90 km</b></li>
         </ul>
       </div>
+    </div>
+
+    <!-- NEI DINTORNI: distanze in auto dalla villa (percorso stradale) -->
+    <div class="container nearby">
+      <div class="nearby-col">
+        <h3 class="reveal">Spesa e servizi</h3>
+        <ul class="distances">
+          <li class="reveal"><span>Supermercato Eurospin, Ostuni</span><b>4,4 km</b></li>
+          <li class="reveal d1"><span>Supermercato Famila, Ostuni</span><b>5 km</b></li>
+          <li class="reveal d1"><span>Ospedale e pronto soccorso di Ostuni</span><b>6 km</b></li>
+          <li class="reveal d2"><span>Stazione ferroviaria di Ostuni</span><b>8 km</b></li>
+        </ul>
+      </div>
+      <div class="nearby-col">
+        <h3 class="reveal">Mare e borghi da scoprire</h3>
+        <ul class="distances">
+          <li class="reveal"><span>Carovigno</span><b>5 km</b></li>
+          <li class="reveal d1"><span>Spiaggia di Torre Pozzella</span><b>15 km</b></li>
+          <li class="reveal d1"><span>Spiaggia di Rosa Marina</span><b>17 km</b></li>
+          <li class="reveal d2"><span>Cisternino</span><b>22 km</b></li>
+          <li class="reveal d2"><span>Martina Franca</span><b>28 km</b></li>
+          <li class="reveal d2"><span>Locorotondo</span><b>31 km</b></li>
+          <li class="reveal d3"><span>Riserva naturale di Torre Guaceto</span><b>34 km</b></li>
+          <li class="reveal d3"><span>Zoosafari di Fasano</span><b>40 km</b></li>
+          <li class="reveal d3"><span>Grotte di Castellana</span><b>56 km</b></li>
+        </ul>
+      </div>
+      <p class="nearby-note reveal">Distanze in auto dalla villa</p>
     </div>
   </section>
 
@@ -602,6 +666,26 @@
     </div>
   </section>
 
+  <!-- ============ INFORMAZIONI UTILI (regole e condizioni come su Booking) ============ -->
+  <section class="section info" id="info">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow reveal">Informazioni utili</p>
+        <h2 class="reveal d1">Prima di partire, <em>da sapere</em></h2>
+      </header>
+      <dl class="info-grid">
+        <div class="reveal"><dt>Arrivo e partenza</dt><dd>Arrivo dalle 15:30 alle 21:00, comunicandoci in anticipo l’orario. Partenza dalle 9:30 alle 10:00.</dd></div>
+        <div class="reveal d1"><dt>Piscina</dt><dd>Aperta da maggio a inizio ottobre. La piscina non è riscaldata.</dd></div>
+        <div class="reveal d2"><dt>Tassa di soggiorno</dt><dd>2 € a persona per notte, fino a un massimo di 7 notti: dall’ottava notte non si paga.</dd></div>
+        <div class="reveal"><dt>Letti e ospiti</dt><dd>Due camere matrimoniali e una camera con due letti singoli, fino a 6 ospiti. Non sono disponibili letti aggiuntivi.</dd></div>
+        <div class="reveal d1"><dt>Bambini</dt><dd>Benvenuti a tutte le età. Lettino da viaggio gratuito su richiesta per i bimbi da 0 a 3 anni, secondo disponibilità.</dd></div>
+        <div class="reveal d2"><dt>Ospiti registrati</dt><dd>In villa possono entrare solo le persone registrate all’arrivo; per altri visitatori chiedeteci prima.</dd></div>
+        <div class="reveal"><dt>Feste ed eventi</dt><dd>Non sono ammessi feste, eventi, addii al nubilato o al celibato.</dd></div>
+        <div class="reveal d1"><dt>Fumo e animali</dt><dd>La villa è per non fumatori. Gli animali non sono ammessi.</dd></div>
+      </dl>
+    </div>
+  </section>
+
   <!-- ============ CONTATTI ============ -->
   <section class="section contatti" id="contatti">
     <div class="container contatti-inner">
@@ -616,9 +700,20 @@
         <div class="reveal d2"><dt>Arrivo e partenza</dt><dd>Arrivo 15:30 – 21:00<br>Partenza 9:30 – 10:00</dd></div>
       </dl>
 
-      <!-- MAPPA: se serve la posizione esatta, sostituire q=... con le coordinate della villa (es. q=40.7,17.5) -->
-      <div class="map reveal">
-        <iframe src="https://maps.google.com/maps?q=Dimora%20del%20Gufo%2C%20Contrada%20Donnagnora%2C%2072017%20Ostuni%20BR&z=13&output=embed" title="Mappa: Dimora del Gufo, Contrada Donnagnora, Ostuni" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <!-- NAVIGATORE: porta al cancello della villa con le coordinate esatte (40.696536, 17.609326) -->
+      <div class="contact-actions reveal">
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=40.696536,17.609326" class="btn-out nav-go" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg><span>Apri nel navigatore</span></a>
+        <a href="https://www.instagram.com/dimoradelgufo/" class="btn-out" target="_blank" rel="noopener" aria-label="Instagram della Dimora del Gufo (@dimoradelgufo)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg><span>Seguici su Instagram</span></a>
+      </div>
+
+      <!-- MAPPA: Google Maps si carica solo dopo il tocco del visitatore (privacy) -->
+      <div class="map reveal" id="mappa" data-src="https://maps.google.com/maps?q=40.696536,17.609326&amp;z=13&amp;output=embed">
+        <div class="map-consent">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <p class="map-title">Contrada Donnagnora, Ostuni</p>
+          <p class="map-txt">La mappa è fornita da Google: caricandola, Google riceve alcuni dati del tuo dispositivo, come l’indirizzo IP.</p>
+          <button type="button" class="btn btn-sm" id="mapBtn">Mostra la mappa</button>
+        </div>
       </div>
     </div>
   </section>
@@ -632,8 +727,28 @@
       </div>
       <p>Contrada Donnagnora · 72017 Ostuni (BR) · <span class="tel">Rocco +39 366 157 0096</span></p>
       <p class="footer-small">CIN IT074012C200074169 · <span class="tel">CIS BR07401291000033212</span> · © 2026 Dimora del Gufo</p>
+      <p class="footer-ig"><a href="https://www.instagram.com/dimoradelgufo/" target="_blank" rel="noopener" aria-label="Instagram della Dimora del Gufo (@dimoradelgufo)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg><span>@dimoradelgufo</span></a></p>
+      <p class="footer-small"><button type="button" class="link-privacy" id="privacyBtn">Privacy</button></p>
     </div>
   </footer>
+
+  <!-- ============ INFORMATIVA PRIVACY ============ -->
+  <dialog class="privacy" id="privacy" aria-labelledby="privacyTit">
+    <button type="button" class="privacy-close" id="privacyClose" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 id="privacyTit">Informativa <em>privacy</em></h2>
+    <h3>Chi tratta i dati</h3>
+    <p>Il titolare del trattamento è il gestore della Dimora del Gufo, Contrada Donnagnora, 72017 Ostuni (BR), contattabile su WhatsApp al numero +39 366 157 0096.</p>
+    <h3>Nessun cookie, nessuna statistica</h3>
+    <p>Questo sito non usa cookie e non usa strumenti di statistica, pubblicità o profilazione. Ricorda soltanto la lingua che hai scelto, nella memoria del tuo browser, e non la invia a nessuno.</p>
+    <h3>Dati tecnici</h3>
+    <p>Come ogni sito, il servizio che lo ospita registra per motivi tecnici e di sicurezza alcuni dati della visita, come l’indirizzo IP. I caratteri, le foto e i video sono ospitati sul sito stesso.</p>
+    <h3>Mappa e navigatore</h3>
+    <p>La mappa di Google si carica solo se premi «Mostra la mappa»; il pulsante «Apri nel navigatore» apre Google Maps. Da quel momento Google riceve i dati del tuo dispositivo secondo la propria informativa.</p>
+    <h3>WhatsApp</h3>
+    <p>Se ci scrivi su WhatsApp, usiamo il tuo numero, il tuo nome e i tuoi messaggi solo per risponderti e organizzare il soggiorno. WhatsApp è un servizio di Meta, con una propria informativa.</p>
+    <h3>I tuoi diritti</h3>
+    <p>Puoi chiederci in ogni momento di vedere, correggere o cancellare i tuoi dati, oppure opporti al loro uso, scrivendoci su WhatsApp. Puoi anche presentare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).</p>
+  </dialog>
 
   <!-- WhatsApp sempre visibile -->
   <button type="button" class="sound-btn" id="soundBtn" aria-pressed="false" aria-label="Accendi la musica">
@@ -648,6 +763,8 @@
     <a href="https://wa.me/393661570096?text=Buongiorno%2C%20vorrei%20informazioni%20sulla%20disponibilit%C3%A0%20della%20Dimora%20del%20Gufo." target="_blank" rel="noopener" class="mb-accent">Scrivici su WhatsApp</a>
   </div>
 
+  <script src="i18n-testi.js"></script>
+  <script src="i18n.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
