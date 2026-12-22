@@ -457,8 +457,6 @@ body:not(.past-hero) .wa-float,body:not(.past-hero) .mobile-bar{opacity:0;transf
 @media (max-width:640px){.contact-actions{flex-direction:column}}
 .footer-ig svg circle:last-child{fill:currentColor}
 
-/* ---------- Punto di riferimento ---------- */
-.riferimento-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(3rem, 7vw, 7rem);align-items:center}
-.riferimento-txt p:not(.eyebrow){color:var(--testo);font-size:1.05rem;max-width:30rem}
-.riferimento .gal{max-width:460px;width:100%;justify-self:center}
-@media (max-width:900px){.riferimento-grid{grid-template-columns:1fr}.riferimento .gal{justify-self:start}}
+/* ---------- Punto di riferimento: scheda come le camere ---------- */
+.rooms-uno{grid-template-columns:minmax(0, 373px);justify-content:center}
+@media (max-width:640px){.rooms-uno{grid-template-columns:1fr}}
