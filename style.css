@@ -460,3 +460,6 @@ body:not(.past-hero) .wa-float,body:not(.past-hero) .mobile-bar{opacity:0;transf
 /* ---------- Punto di riferimento: scheda come le camere ---------- */
 .rooms-uno{grid-template-columns:minmax(0, 373px);justify-content:center}
 @media (max-width:640px){.rooms-uno{grid-template-columns:1fr}}
+.room-desc{margin-top:1.4rem}
+.room-desc p{font-size:1rem;font-weight:400;line-height:1.7;color:var(--testo)}
+.room-desc p + p{margin-top:.9rem}
