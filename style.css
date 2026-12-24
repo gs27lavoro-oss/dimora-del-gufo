@@ -249,8 +249,7 @@ h2 em{color:var(--ottanio)}
 /* ---------- Ostuni ---------- */
 .ostuni{background:var(--avorio)}
 .ostuni-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(3rem, 7vw, 7rem);align-items:center}
-.ostuni-ph{aspect-ratio:4/5}
-.skyline{display:block;width:80%;margin:2rem auto 0;fill:none;stroke:var(--tortora);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.skyline{display:block;width:80%;margin:3rem auto 0;fill:none;stroke:var(--tortora);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
 .ostuni-text > p:not(.eyebrow){color:var(--testo-2);max-width:32rem}
 .distances{list-style:none;margin-top:2.4rem;border-top:1px solid var(--sabbia)}
 .distances li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--sabbia)}
@@ -315,7 +314,6 @@ h2 em{color:var(--ottanio)}
   .ostuni-grid,.recensioni .container{grid-template-columns:1fr}
   .reviews{padding-left:0;border-left:0;padding-top:2rem;border-top:1px solid var(--sabbia)}
   .reviews::before{left:0;top:-1.4rem}
-  .ostuni-media{max-width:560px}
 }
 @media (max-width:640px){
   .contact-info{grid-template-columns:1fr;gap:1.8rem}
