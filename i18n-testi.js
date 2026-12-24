@@ -2,6 +2,8 @@
 // Per cambiare un testo italiano nella pagina, cambiare anche la prima colonna della sua riga qui sotto.
 (function () {
   const R = [
+    // ---- messaggio già pronto su WhatsApp
+    ["Buongiorno, vorrei informazioni sulla disponibilità della Dimora del Gufo.","Hello, I would like some information about the availability of Dimora del Gufo.","Bonjour, je souhaiterais des informations sur la disponibilité de la Dimora del Gufo.","Hola, me gustaría recibir información sobre la disponibilidad de la Dimora del Gufo.","Guten Tag, ich hätte gerne Informationen zur Verfügbarkeit der Dimora del Gufo."],
     // ---- titolo, menu, apertura
     ["Dimora del Gufo · Villa con piscina privata a Ostuni", "Dimora del Gufo · Villa with private pool in Ostuni", "Dimora del Gufo · Villa avec piscine privée à Ostuni", "Dimora del Gufo · Villa con piscina privada en Ostuni", "Dimora del Gufo · Villa mit privatem Pool in Ostuni"],
     ["Dimora del Gufo: villa di 120 m² con piscina privata nella campagna di Ostuni, Contrada Donnagnora. Tre camere, fino a 6 ospiti, una sola famiglia alla volta.", "Dimora del Gufo: a 120 m² villa with a private pool in the countryside of Ostuni, Contrada Donnagnora. Three bedrooms, up to 6 guests, one family at a time.", "Dimora del Gufo : villa de 120 m² avec piscine privée dans la campagne d’Ostuni, Contrada Donnagnora. Trois chambres, jusqu’à 6 personnes, une seule famille à la fois.", "Dimora del Gufo: villa de 120 m² con piscina privada en el campo de Ostuni, Contrada Donnagnora. Tres dormitorios, hasta 6 huéspedes, una sola familia cada vez.", "Dimora del Gufo: 120 m² große Villa mit privatem Pool in der Landschaft von Ostuni, Contrada Donnagnora. Drei Schlafzimmer, bis zu 6 Gäste, immer nur eine Familie."],

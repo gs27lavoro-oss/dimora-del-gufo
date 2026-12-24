@@ -29,21 +29,30 @@
     document.body.style.overflow = '';
   }));
 
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { toggle.click(); toggle.focus(); } });
+
+  // Anno nel piè di pagina sempre aggiornato
+  const anno = () => document.querySelectorAll('.anno').forEach(a => { a.textContent = new Date().getFullYear(); });
+  anno(); document.addEventListener('lingua', anno);
+
   // Recensioni: scorrimento automatico + a mano (dito, trascinamento, frecce, tastiera)
   const track = document.getElementById('rvTrack');
   if (track) {
     const cards = [...track.querySelectorAll('.rv')];
+    const box0 = track.parentNode;
     const count = document.getElementById('rvCount');
-    const box = document.getElementById('reviews');
     cards.forEach(c => { const p = c.querySelector('.rv-text'); if (p.textContent.length < 140) p.classList.add('short'); });
     let cur = 0, timer;
+    // avanza da solo solo mentre si vede: altrimenti, cambiando altezza, farebbe saltare la pagina a chi legge più sotto
+    let visibile = !('IntersectionObserver' in window);
+    if (!visibile) new IntersectionObserver(e => { visibile = e[e.length - 1].isIntersecting; }, { threshold: 0.4 }).observe(box0);
     // tempo di lettura in base alla lunghezza: minimo 7 s, circa 70 ms a carattere, massimo 30 s
     const durata = i => Math.min(30000, Math.max(7000, 3000 + cards[i].querySelector('.rv-text').textContent.length * 70));
     const fit = () => { track.style.height = cards[cur].offsetHeight + 'px'; };
     const setCur = i => { cur = i; count.textContent = (i + 1) + ' / ' + cards.length; fit(); };
     const go = i => { i = (i + cards.length) % cards.length; track.scrollTo({ left: cards[i].offsetLeft - track.offsetLeft, behavior: 'smooth' }); setCur(i); };
     // un solo orologio: dopo ogni gesto riparte da capo, con qualche secondo in più per leggere
-    const plan = (extra = 0) => { clearTimeout(timer); timer = setTimeout(() => { go(cur + 1); plan(); }, durata(cur) + extra); };
+    const plan = (extra = 0) => { clearTimeout(timer); timer = setTimeout(() => { if (visibile) go(cur + 1); plan(); }, durata(cur) + extra); };
     const manual = () => plan(4000);
     document.getElementById('rvPrev').addEventListener('click', () => { go(cur - 1); manual(); });
     document.getElementById('rvNext').addEventListener('click', () => { go(cur + 1); manual(); });
@@ -94,6 +103,7 @@
   const canzone = document.getElementById('canzone');
   let musica = false, spentaDaUtente = false;
   const btnM = document.getElementById('soundBtn');
+  if (btnM && !canzone) btnM.hidden = true;
   const setMusica = on => {
     musica = on;
     if (!canzone) return;
@@ -148,7 +158,7 @@
   });
 
   // Video: partono solo quando sono visibili
-  const vids = document.querySelectorAll('.reel video, .hero-media video, .gal-stage video');
+  const vids = document.querySelectorAll('video');
   if (vids.length && 'IntersectionObserver' in window) {
     const vo = new IntersectionObserver(entries => {
       entries.forEach(e => {

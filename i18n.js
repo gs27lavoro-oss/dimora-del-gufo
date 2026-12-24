@@ -16,15 +16,22 @@
     'Germania': ['Germany', 'Allemagne', 'Alemania', 'Deutschland'],
     'Brasile': ['Brazil', 'Brésil', 'Brasil', 'Brasilien'],
     'Stati Uniti': ['United States', 'États-Unis', 'Estados Unidos', 'USA'],
-    'Svezia': ['Sweden', 'Suède', 'Suecia', 'Schweden']
+    'Svezia': ['Sweden', 'Suède', 'Suecia', 'Schweden'],
+    'Austria': ['Austria', 'Autriche', 'Austria', 'Österreich'],
+    'Belgio': ['Belgium', 'Belgique', 'Bélgica', 'Belgien'],
+    'Spagna': ['Spain', 'Espagne', 'España', 'Spanien'],
+    'Polonia': ['Poland', 'Pologne', 'Polonia', 'Polen'],
+    'Danimarca': ['Denmark', 'Danemark', 'Dinamarca', 'Dänemark'],
+    'Norvegia': ['Norway', 'Norvège', 'Noruega', 'Norwegen'],
+    'Finlandia': ['Finland', 'Finlande', 'Finlandia', 'Finnland'],
+    'Repubblica Ceca': ['Czech Republic', 'République tchèque', 'República Checa', 'Tschechien'],
+    'Romania': ['Romania', 'Roumanie', 'Rumanía', 'Rumänien'],
+    'Ungheria': ['Hungary', 'Hongrie', 'Hungría', 'Ungarn'],
+    'Grecia': ['Greece', 'Grèce', 'Grecia', 'Griechenland'],
+    'Canada': ['Canada', 'Canada', 'Canadá', 'Kanada'],
+    'Australia': ['Australia', 'Australie', 'Australia', 'Australien'],
+    'Argentina': ['Argentina', 'Argentine', 'Argentina', 'Argentinien']
   };
-  const WA = [
-    'Buongiorno, vorrei informazioni sulla disponibilità della Dimora del Gufo.',
-    'Hello, I would like some information about the availability of Dimora del Gufo.',
-    'Bonjour, je souhaiterais des informations sur la disponibilité de la Dimora del Gufo.',
-    'Hola, me gustaría recibir información sobre la disponibilidad de la Dimora del Gufo.',
-    'Guten Tag, ich hätte gerne Informationen zur Verfügbarkeit der Dimora del Gufo.'
-  ];
   const norm = s => s.replace(/\s+/g, ' ').trim();
   const ESCLUSI = '.rv-text, .rv-meta, script, style, svg, select, .tel, .brand-name';
   const ATTR = ['alt', 'aria-label', 'title'];
@@ -74,7 +81,9 @@
     });
     paesi.forEach(x => { x.el.textContent = x.nome + ' · ' + (cur === 'it' ? x.paese : PAESI[x.paese][i]); });
     document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a => {
-      a.href = a.href.split('?')[0] + '?text=' + encodeURIComponent(WA[LINGUE.indexOf(cur)]);
+      // il messaggio già pronto segue la lingua scelta
+      if (a.dataset.msg === undefined) a.dataset.msg = new URL(a.href).searchParams.get('text') || '';
+      if (a.dataset.msg) a.href = a.href.split('?')[0] + '?text=' + encodeURIComponent(window.T(a.dataset.msg));
     });
     document.documentElement.lang = cur;
     const sel = document.getElementById('langSel');
